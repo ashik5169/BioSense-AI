@@ -213,12 +213,31 @@ The most important lesson of the ECG + BP module: **a reading that looks right i
 
 ## Photos and videos
 
+### ECG and cuffless blood pressure
+
 | | | |
 |:---:|:---:|:---:|
 | <img src="media/photos/01_cuff-comparison_overview.jpg" width="250" alt="Dashboard next to the digital cuff monitor"> | <img src="media/photos/05_cuff-comparison_close-up-1.jpg" width="250" alt="Close-up of the dashboard result and the cuff reading"> | <img src="media/photos/04_result-box_close-up.jpg" width="250" alt="Close-up of the measurement result box"> |
 | Dashboard next to the digital cuff (129/91, pulse 82) | Estimate 127/83 next to the cuff reading | Result box: 81 BPM, SpO₂ 99 %, PAT 236 ms, 127/83 mmHg |
 
+### Face analysis
+
+| | |
+|:---:|:---:|
+| <img src="media/photos/09_face-detection_landmarks.jpg" width="400" alt="Real-time face detection with facial landmarks"> | <img src="media/photos/08_face-analysis_symmetry-eyes-fatigue.jpg" width="330" alt="Face analysis with symmetry, eye and fatigue indicators"> |
+| Real-time face detection and facial landmarks (about 30 FPS) | Symmetry, eyes and fatigue (PERCLOS and blink rate) |
+| <img src="media/photos/10_face-analysis_panel.jpg" width="400" alt="Face analysis panel with capture quality, symmetry, eye and skin indicators"> | <img src="media/photos/11_face-analysis_full-panel.jpg" width="400" alt="Full face analysis panel including experimental clinical indicators"> |
+| Face analysis panel: capture quality, symmetry, eyes and skin | Full panel, with movement symmetry and experimental clinical indicators |
+
+<p align="center"><img src="media/photos/12_face-detection_key-points-vs-landmarks.jpg" width="760" alt="Face detection with five key points and with full facial landmarks"><br><sub>Face detection with 5 key points (left) and with full facial landmarks (right)</sub></p>
+
+<p align="center"><img src="media/photos/13_face-analysis_frontal-check.jpg" width="760" alt="A turned face is not scored; a frontal face gets the full analysis"><br><sub>A turned face is not scored (left); a frontal face gets the full analysis (right)</sub></p>
+
+<p align="center"><img src="media/photos/14_kiosk-screen_face-analysis-step.jpg" width="560" alt="Kiosk screen guiding the face analysis step"><br><sub>Kiosk screen: the guided face analysis step (part 2 of 6, head movements)</sub></p>
+
 All photos: [`media/photos`](media/photos)
+
+### Videos
 
 <a href="media/videos/01_ecg-ppg-live-recording-to-dashboard.mp4"><img src="assets/ecg-demo-video-preview.jpg" width="520" alt="Play the 38-second ECG + PPG demo video"></a>
 
@@ -254,7 +273,7 @@ BioSense-AI/
 │   ├── banner/                2.5 × 6 ft X-banner
 │   └── ecg-cuffless-bp/       ECG app README and verification report
 ├── media/
-│   ├── photos/                cuff comparison photos
+│   ├── photos/                ECG + cuffless BP and face analysis photos
 │   └── videos/                live recording and cuff comparison videos
 ├── ecg-cuffless-bp/           ECG + cuffless BP module (current version)
 │   ├── arduinocodes/          ESP32 firmware: V3 (current) and V2
