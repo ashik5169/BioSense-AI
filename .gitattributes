@@ -1,0 +1,16 @@
+# Store text files with LF line endings
+* text=auto eol=lf
+
+# Binary files
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.mp4 binary
+*.pdf binary
+*.pptx binary
+
+# GitHub language statistics: .m files are MATLAB; documents and media are not code
+*.m linguist-language=MATLAB
+docs/** linguist-documentation
+media/** linguist-documentation
+assets/** linguist-documentation
