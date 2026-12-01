@@ -28,6 +28,7 @@ Engineering project · Department of Electrical & Electronic Engineering · Ahsa
 - [Results](#results)
 - [Engineering lessons](#engineering-lessons)
 - [Photos and videos](#photos-and-videos)
+- [Showcase Day](#showcase-day)
 - [Documents](#documents)
 - [Repository structure](#repository-structure)
 - [Run the ECG + cuffless BP module](#run-the-ecg--cuffless-bp-module)
@@ -281,6 +282,19 @@ All photos: [`media/photos`](media/photos)
 - [Cuff reading, then the dashboard (8 s)](media/videos/02_cuff-reading-and-dashboard.mp4)
 - [Live monitor with no finger on the sensor: the ECG keeps running and the PPG is flagged (8 s)](media/videos/03_live-monitor_no-finger-detected.mp4)
 
+## Showcase Day
+
+BioSense AI was exhibited at **ElectraXhibit 2.0**, the EEE3100 project showcase and competition organised by the Department of EEE, AUST (Fall 25), on Tuesday, 29 September 2026, in the M. H. Khan Auditorium.
+
+| | |
+|:---:|:---:|
+| <img src="media/showcase-day/01_electraxhibit-2.0-showcase-stage.jpg" width="300" alt="ElectraXhibit 2.0 EEE3100 project showcase stage at the M. H. Khan Auditorium, AUST"> | <img src="media/showcase-day/02_biosense-ai-x-banner-at-showcase.jpg" width="300" alt="BioSense AI banner at the showcase"> |
+| ElectraXhibit 2.0: EEE3100 Project Showcase, M. H. Khan Auditorium, AUST | Our BioSense AI banner at the showcase |
+
+<a href="media/showcase-day/03_showcase-day-walkthrough.mp4"><img src="assets/showcase-day-video-preview.jpg" width="300" alt="Play the 42-second showcase day video"></a>
+
+- [Showcase day walkthrough: the event, our banner, the kiosk and our demo table (42 s, with sound)](media/showcase-day/03_showcase-day-walkthrough.mp4)
+
 ## Documents
 
 | Document | Files |
@@ -312,7 +326,8 @@ BioSense-AI/
 │   └── ecg-cuffless-bp/       ECG app README and verification report
 ├── media/
 │   ├── photos/                hardware, ECG + cuffless BP and face analysis photos
-│   └── videos/                live recording and cuff comparison videos
+│   ├── videos/                live recording and cuff comparison videos
+│   └── showcase-day/          ElectraXhibit 2.0 showcase photos and video
 ├── ecg-cuffless-bp/           ECG + cuffless BP module (current version)
 │   ├── arduinocodes/          ESP32 firmware: V3 (current) and V2
 │   └── BP_Project/            Python pipeline, live monitor, dashboard, calibration, dataset analysis
