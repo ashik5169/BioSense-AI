@@ -291,6 +291,17 @@ BioSense AI was exhibited at **ElectraXhibit 2.0**, the EEE3100 project showcase
 | <img src="media/showcase-day/01_electraxhibit-2.0-showcase-stage.jpg" width="300" alt="ElectraXhibit 2.0 EEE3100 project showcase stage at the M. H. Khan Auditorium, AUST"> | <img src="media/showcase-day/02_biosense-ai-x-banner-at-showcase.jpg" width="300" alt="BioSense AI banner at the showcase"> |
 | ElectraXhibit 2.0: EEE3100 Project Showcase, M. H. Khan Auditorium, AUST | Our BioSense AI banner at the showcase |
 
+| | |
+|:---:|:---:|
+| <img src="media/showcase-day/04_kiosk_sonar-sensors-and-webcam.jpg" width="300" alt="The kiosk column with the sonar height sensors at the top and the webcam"> | <img src="media/showcase-day/09_sonar-height-sensors.jpg" width="300" alt="Two HC-SR04 sonar sensors in the top panel of the kiosk"> |
+| The kiosk: two sonar height sensors at the top and the webcam on the column | The two HC-SR04 sonar sensors in the top panel, for height |
+| <img src="media/showcase-day/06_kiosk_webcam.jpg" width="300" alt="The kiosk webcam"> | <img src="media/showcase-day/05_kiosk_column-another-angle.jpg" width="300" alt="The kiosk column from another angle"> |
+| The webcam for face and body analysis | The kiosk column from another angle |
+| <img src="media/showcase-day/07_kiosk-base-and-demo-table.jpg" width="300" alt="The weight platform at the base of the kiosk next to the demo table"> | <img src="media/showcase-day/08_demo-table.jpg" width="300" alt="The demo table with the guided screening app and the ECG and cuffless BP dashboard"> |
+| The weight platform at the base of the kiosk, next to our demo table | Our demo table: the guided screening app and the ECG + cuffless BP dashboard |
+
+<p align="center"><img src="media/showcase-day/10_demo-table-top-view.jpg" width="640" alt="Top view of the demo table"><br><sub>Top view of our demo table: the kiosk app, the ECG + cuffless BP dashboard, the sensors and the electrodes</sub></p>
+
 <a href="media/showcase-day/03_showcase-day-walkthrough.mp4"><img src="assets/showcase-day-video-preview.jpg" width="300" alt="Play the 42-second showcase day video"></a>
 
 - [Showcase day walkthrough: the event, our banner, the kiosk and our demo table (42 s, with sound)](media/showcase-day/03_showcase-day-walkthrough.mp4)
