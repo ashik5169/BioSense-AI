@@ -10,7 +10,7 @@
 
 Engineering project · Department of Electrical & Electronic Engineering · Ahsanullah University of Science and Technology (AUST)
 
-[Slides (PDF)](docs/presentation/BioSense-AI_Presentation.pdf) · [Leaflet](#documents) · [Demo video](media/videos/01_ecg-ppg-live-recording-to-dashboard.mp4) · [ECG + cuffless BP code](ecg-cuffless-bp)
+[Project report (PDF)](docs/report/BioSense-AI_Project-Report.pdf) · [Slides (PDF)](docs/presentation/BioSense-AI_Presentation.pdf) · [Leaflet](#documents) · [Demo video](media/videos/01_ecg-ppg-live-recording-to-dashboard.mp4) · [ECG + cuffless BP code](ecg-cuffless-bp)
 
 </div>
 
@@ -20,6 +20,7 @@ Engineering project · Department of Electrical & Electronic Engineering · Ahsa
 ## Contents
 
 - [Why BioSense AI](#why-biosense-ai)
+- [Project report](#project-report)
 - [What it measures](#what-it-measures)
 - [How it works](#how-it-works)
 - [The BioSense AI engine](#the-biosense-ai-engine)
@@ -40,20 +41,29 @@ In many rural and semi-urban communities of Bangladesh, even a basic check-up ca
 
 BioSense AI explores a self-service approach: one guided kiosk that takes the measurements, analyses all of them together with AI, and gives the person one easy-to-read screening report, with an option to consult a doctor by video.
 
+## Project report
+
+**[BioSense AI project report (PDF, 29 pages)](docs/report/BioSense-AI_Project-Report.pdf)**: the final engineering report of the whole project.
+
+It covers the system architecture and screening workflow, the hardware and firmware, the signal processing for every measurement, the face and body analysis, the AI summary and its data-quality safeguards, the Raspberry Pi 5 integration, the results and their limitations, and ethics and privacy.
+
+> [!NOTE]
+> The report describes the system as of 12 October 2026. The BIA (body composition) module was completed after the report was written, so the report still lists BIA as planned.
+
 ## What it measures
 
 | Measurement | Method | Hardware |
 |---|---|---|
-| Height | Ultrasonic distance from a sensor mounted at a known height | HC-SR04 |
-| Weight | Load-cell platform | Load cells + HX711 (24-bit ADC) |
+| Height | Two overhead sonar (ultrasonic) sensors at a known height; both readings must agree | 2 × HC-SR04 |
+| Weight | Four-load-cell platform | 4 load cells + HX711 (24-bit ADC) |
 | BMI | Weight ÷ height² | – |
-| Body temperature | Non-contact infrared | MLX90614 |
+| Body temperature | Non-contact infrared, forehead skin temperature | MLX90614 |
 | Heart rate and SpO₂ | Fingertip photoplethysmography (PPG), red + infrared light | MAX30102 |
 | ECG | Live single-lead waveform from three chest electrodes | AD8232 |
-| Blood pressure | Automatic cuff, plus an experimental **cuffless estimate** from ECG + PPG timing | BP cuff module · AD8232 + MAX30102 |
+| Blood pressure | **Cuffless estimate** from the pulse arrival time between ECG and PPG; an upper-arm cuff is the reference for optional per-person calibration | AD8232 + MAX30102 |
 | Body composition | Bioelectrical impedance analysis (BIA) through hand electrodes: body fat and muscle mass | BIA electrodes |
-| Face analysis | Facial landmarks, symmetry and movement, eye, skin and lip colour indicators, fatigue cues | Webcam · OpenCV, MediaPipe |
-| Body and posture | Posture, shoulder line, pelvic line, head and knee alignment | Webcam · MediaPipe |
+| Face analysis | Facial landmarks, symmetry and movement, eyes and fatigue, skin and colour indicators | USB webcam · YuNet, LBF landmarks, MediaPipe Face Mesh and Iris |
+| Body and posture | Posture and alignment, joint angles, gait, sit-to-stand, squat and balance | Same webcam · BlazePose, RTMPose |
 
 ## How it works
 
@@ -65,7 +75,7 @@ BioSense AI explores a self-service approach: one guided kiosk that takes the me
 | 2 | Height + weight | Automatic measurement and BMI |
 | 3 | Vital signs | Temperature, SpO₂, heart rate |
 | 4 | ECG | Live acquisition and recording |
-| 5 | Blood pressure | Automatic cuff measurement, plus the cuffless estimate |
+| 5 | Blood pressure | Cuffless estimate from ECG + PPG timing |
 | 6 | BIA | Body composition |
 | 7 | Camera | Face and body analysis |
 | 8 | AI | All results analysed together |
@@ -80,41 +90,49 @@ The kiosk guides the person step by step, so each measurement is taken in a cont
 
 ```mermaid
 flowchart LR
-    subgraph SENSORS["Health sensors"]
-        LC["Load cells + HX711<br/>weight"]
-        US["HC-SR04<br/>height"]
+    subgraph ESP1["ESP32 (1): kiosk sensors"]
+        US["2 × HC-SR04 sonar<br/>height"]
+        LC["4 load cells + HX711<br/>weight"]
         TMP["MLX90614<br/>temperature"]
-        PPG["MAX30102<br/>heart rate, SpO₂, PPG"]
-        ECG["AD8232<br/>ECG"]
-        CUFF["BP cuff<br/>blood pressure"]
-        BIA["BIA electrodes<br/>body composition"]
     end
-    CAM["Webcams<br/>face and body"]
-    SENSORS --> ESP["ESP32<br/>sensor acquisition"]
-    ESP --> PI["Raspberry Pi 4<br/>integration and app control"]
+    subgraph ESP2["ESP32 (2): heart signals"]
+        ECG["AD8232<br/>ECG"]
+        PPG["MAX30102<br/>PPG, heart rate, SpO₂"]
+    end
+    BIA["BIA module<br/>body composition"]
+    CAM["USB webcam<br/>face and body"]
+    ESP1 -->|"USB serial"| PI["Raspberry Pi 5<br/>kiosk server, signal processing,<br/>face and body analysis"]
+    ESP2 -->|"USB serial"| PI
+    BIA --> PI
     CAM --> PI
-    PI --> AI["BioSense AI engine<br/>OpenCV, MediaPipe,<br/>multimodal analysis"]
-    AI --> REP["Personalised screening<br/>report (PDF)"]
-    REP -.-> DOC["Doctor video consultation<br/>(in development)"]
+    PI --> UI["Browser kiosk<br/>guided screening"]
+    PI -->|"de-identified record"| GEM["Google Gemini<br/>AI summary"]
+    GEM --> RES["Results screen<br/>measurements + AI summary"]
+    UI --> RES
+    RES -.-> DOC["Doctor consultation<br/>(in development)"]
 ```
+
+Two ESP32 boards are used because the ECG must be sampled on a fixed schedule that the ultrasonic height measurement would disturb, and both need the same input pins.
 
 ## The BioSense AI engine
 
-After the measurements, BioSense AI analyses all the readings **together** instead of one at a time.
+After the measurements, every reading goes into one screening record together with its data-quality status. **Google Gemini** then analyses all the readings **together** and writes one plain-language screening summary.
 
 | Input stream | Contents |
 |---|---|
-| Physiological | Heart rate, SpO₂, ECG, blood pressure, temperature, BMI, body composition |
-| Face | Visual screening indicators from facial landmarks |
-| Body | Posture and alignment metrics |
+| Physiological | Height, weight, BMI, temperature, heart rate, SpO₂, ECG, blood pressure, body composition |
+| Face | Screening indicators from facial landmarks: symmetry, eyes, fatigue, skin |
+| Body | Posture, alignment, joint angles and movement tests |
 
-It produces:
+How the summary is kept safe and honest:
 
-- potential abnormal indicators that may need a doctor's attention,
-- a personalised screening summary,
-- a PDF report that the person can receive on their phone.
+1. **De-identification:** only age and sex are sent with the measurements; name, phone number and session ID are removed and checked again before sending.
+2. **Quality labels:** every value carries its status (measured, low quality, estimated, uncalibrated or unavailable), so a missing or poor value is never treated as normal.
+3. **Structured request:** the model returns fixed fields as JSON.
+4. **Output filtering:** diagnoses, medication doses and any value that was not measured are removed.
+5. **Display:** an "AI analysis" tab shows the summary, observations, points needing attention, recommendations, missing data and limitations, under a fixed disclaimer.
 
-When further advice is needed, the person can start a video consultation from the kiosk (in development). The doctor receives the patient information, the measurements, the ECG recording, the face and body results, the AI summary and the report, so the consultation does not start from zero.
+The results can be shared with a doctor; in the prototype this is done manually, and a consultation from the kiosk is in development.
 
 > [!NOTE]
 > The AI is a screening and decision-support layer. It does not diagnose disease; the doctor remains the clinical decision-maker.
@@ -156,6 +174,15 @@ Design points:
 Full technical details, wiring and commands: [`ecg-cuffless-bp/`](ecg-cuffless-bp).
 
 ## Results
+
+### Whole system (from the project report)
+
+- A complete screening runs end to end on the Raspberry Pi 5.
+- Face analysis ran at 27–30 frames per second on the development laptop, with a capture-quality score of 97–98 %.
+- Switching the movement tests to RTMPose raised sit-to-stand tracking coverage from 14 % to 98 %.
+- 2,449 of 2,450 automated software tests passed.
+
+Full evaluation and limitations: [project report](docs/report/BioSense-AI_Project-Report.pdf).
 
 ### Side-by-side test with a digital cuff monitor (29 Sep 2026)
 
@@ -249,6 +276,7 @@ All photos: [`media/photos`](media/photos)
 
 | Document | Files |
 |---|---|
+| Project report (29 pages) | [PDF](docs/report/BioSense-AI_Project-Report.pdf) |
 | Presentation (19 slides) | [PDF](docs/presentation/BioSense-AI_Presentation.pdf) · [PowerPoint](docs/presentation/BioSense-AI_Presentation.pptx) |
 | Presenter notes (slide-by-slide script) | [PDF](docs/presentation/BioSense-AI_Presenter-Notes.pdf) |
 | Leaflet, outside | [PNG](docs/leaflet/BioSense-AI_Leaflet_Outside.png) · [PDF](docs/leaflet/BioSense-AI_Leaflet_Outside.pdf) |
@@ -268,6 +296,7 @@ BioSense-AI/
 ├── README.md
 ├── assets/                    images used in this README
 ├── docs/
+│   ├── report/                final project report (PDF)
 │   ├── presentation/          slides (PDF + PowerPoint) and presenter notes
 │   ├── leaflet/               tri-fold leaflet, outside and inside (PNG + PDF)
 │   ├── banner/                2.5 × 6 ft X-banner
