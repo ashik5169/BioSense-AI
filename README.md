@@ -240,6 +240,15 @@ The most important lesson of the ECG + BP module: **a reading that looks right i
 
 ## Photos and videos
 
+### Hardware
+
+| | |
+|:---:|:---:|
+| <img src="media/photos/15_hardware_weight-platform-load-cells.jpg" width="300" alt="Underside of the weight platform with a load cell at each corner"> | <img src="media/photos/18_hardware_ecg-esp32-ad8232.jpg" width="300" alt="ESP32 and AD8232 ECG module on a breadboard with three electrodes"> |
+| Weight platform: a load cell at each corner | ECG set-up: ESP32 + AD8232 with three electrodes |
+| <img src="media/photos/16_hardware_hc-sr04-sonar-sensor.jpg" width="300" alt="HC-SR04 ultrasonic sonar sensor"> | <img src="media/photos/17_hardware_bar-load-cell.jpg" width="300" alt="Bar-type load cell"> |
+| HC-SR04 sonar sensor for height (the kiosk uses two, mounted overhead) | Bar-type load cell tested while developing the weight platform |
+
 ### ECG and cuffless blood pressure
 
 | | | |
@@ -302,7 +311,7 @@ BioSense-AI/
 │   ├── banner/                2.5 × 6 ft X-banner
 │   └── ecg-cuffless-bp/       ECG app README and verification report
 ├── media/
-│   ├── photos/                ECG + cuffless BP and face analysis photos
+│   ├── photos/                hardware, ECG + cuffless BP and face analysis photos
 │   └── videos/                live recording and cuff comparison videos
 ├── ecg-cuffless-bp/           ECG + cuffless BP module (current version)
 │   ├── arduinocodes/          ESP32 firmware: V3 (current) and V2
