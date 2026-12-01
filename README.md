@@ -29,6 +29,7 @@ Engineering project · Department of Electrical & Electronic Engineering · Ahsa
 - [Engineering lessons](#engineering-lessons)
 - [Photos and videos](#photos-and-videos)
 - [Showcase Day](#showcase-day)
+- [Visitors Try BioSense AI](#visitors-try-biosense-ai)
 - [Documents](#documents)
 - [Repository structure](#repository-structure)
 - [Run the ECG + cuffless BP module](#run-the-ecg--cuffless-bp-module)
@@ -303,6 +304,15 @@ BioSense AI was exhibited at **ElectraXhibit 2.0**, the EEE3100 project showcase
 
 - [Showcase day walkthrough: the event, our banner, the kiosk and our demo table (42 s, with sound)](media/showcase-day/03_showcase-day-walkthrough.mp4)
 
+## Visitors Try BioSense AI
+
+At the showcase, two visitors stopped by our demo table, loved the prototype, and asked to measure their own ECG, blood pressure and SpO₂ with it. Each test used the ECG + cuffless BP module: ECG electrodes, a fingertip on the PPG sensor, a live recording, then the result screen.
+
+<a href="media/visitor-tests/01_visitor-1_ecg-bp-spo2-test.mp4"><img src="assets/visitor-1-video-preview.jpg" width="300" alt="Play the 3-minute video of visitor 1's test"></a> <a href="media/visitor-tests/02_visitor-2_result-and-thumbs-up.mp4"><img src="assets/visitor-2-video-preview.jpg" width="300" alt="Play the 14-second video of visitor 2's result"></a>
+
+- [Visitor 1: fitting the ECG electrodes, the live ECG + PPG recording and the result screen (3 min 19 s, with sound)](media/visitor-tests/01_visitor-1_ecg-bp-spo2-test.mp4)
+- [Visitor 2: the result screen with heart rate, SpO₂, pulse arrival time and the cuffless BP estimate, then a thumbs-up (14 s, with sound)](media/visitor-tests/02_visitor-2_result-and-thumbs-up.mp4)
+
 ## Documents
 
 | Document | Files |
@@ -335,7 +345,8 @@ BioSense-AI/
 ├── media/
 │   ├── photos/                hardware, ECG + cuffless BP and face analysis photos
 │   ├── videos/                live recording and cuff comparison videos
-│   └── showcase-day/          ElectraXhibit 2.0 showcase photos and video
+│   ├── showcase-day/          ElectraXhibit 2.0 showcase photos and video
+│   └── visitor-tests/         videos of two visitors trying the prototype
 ├── ecg-cuffless-bp/           ECG + cuffless BP module (current version)
 │   ├── arduinocodes/          ESP32 firmware: V3 (current) and V2
 │   └── BP_Project/            Python pipeline, live monitor, dashboard, calibration, dataset analysis
