@@ -48,9 +48,6 @@ BioSense AI explores a self-service approach: one guided kiosk that takes the me
 
 It covers the system architecture and screening workflow, the hardware and firmware, the signal processing for every measurement, the face and body analysis, the AI summary and its data-quality safeguards, the Raspberry Pi 5 integration, the results and their limitations, and ethics and privacy.
 
-> [!NOTE]
-> The report describes the system as of 12 October 2026. The BIA (body composition) module was completed after the report was written, so the report still lists BIA as planned.
-
 ## What it measures
 
 | Measurement | Method | Hardware |
